@@ -1,0 +1,20 @@
+import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
+import { LoginPage } from '../pages/LoginPage';
+import { AccountPage } from '../pages/AccountPage';
+import { AffiliatePage } from '../pages/AffiliatePage';
+import { credentials } from '../utils/credentials';
+test('TC06_AddAffiliate @regression', async ({ page }) => {
+    const home = new HomePage(page);
+    const login = new LoginPage(page);
+    const account = new AccountPage(page);
+    const affiliate = new AffiliatePage(page);
+    const { username, password } = credentials();
+    await home.goto();
+    await home.openLogin();
+    await login.login(username, password);
+    await expect(account.heading).toHaveText('My Account');
+    await account.openAffiliate();
+    await affiliate.submit({ company: 'CloudBerry', website: 'cloudberry.services', taxId: '12345', payee: 'Brook Hassel' });
+    await expect(affiliate.success).toContainText('Success');
+});

@@ -1,0 +1,23 @@
+import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
+import { LoginPage } from '../pages/LoginPage';
+import { AccountPage } from '../pages/AccountPage';
+import { CategoryPage } from '../pages/CategoryPage';
+import { ProductPage } from '../pages/ProductPage';
+import { credentials } from '../utils/credentials';
+test('TC05_AddToWishList @regression', async ({ page }) => {
+    const home = new HomePage(page);
+    const login = new LoginPage(page);
+    const account = new AccountPage(page);
+    const category = new CategoryPage(page);
+    const product = new ProductPage(page);
+    const { username, password } = credentials();
+    await home.goto();
+    await home.openLogin();
+    await login.login(username, password);
+    await expect(account.heading).toHaveText('My Account');
+    await home.openAllLaptopsAndNotebooks();
+    await category.selectHP();
+    await product.addToWishlist();
+    await expect(product.success).toContainText('Success');
+});
